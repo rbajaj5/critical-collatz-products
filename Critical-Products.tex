@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.02in,bottom=1.02in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{006957}
+\definecolor{ink}{HTML}{182C3B}
+\definecolor{subtle}{HTML}{485E70}
+\definecolor{line}{HTML}{C2D4D3}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Denominators of primitive critical Collatz products},
+pdfsubject={A proposed stronger lower bound in Plasma AI L14456}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\itshape Denominators of primitive critical Collatz products}
+\fancyhead[R]{\small\color{accent}\sffamily\bfseries RESEARCH DRAFT}
+\fancyfoot[L]{\small\color{subtle}25 December 2026}
+\fancyfoot[R]{\small\color{accent}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\color{line}\hrule height .5pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\topic}[2]{\par\pdfbookmark[0]{#2}{sec\thepage}{\color{accent}\small\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\smallref}[2]{\par\hangindent=2.05em\noindent\makebox[2.05em][l]{\color{accent}\sffamily[#1]}#2\par}
+\newcommand{\scbase}{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results}
+\newcommand{\plbase}{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d}
+\newcommand{\la}{\ell_a}
+\newcommand{\lb}{\ell_b}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\prf}{\plbase/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\pdfbookmark[0]{The proposed bound}{s1}
+{\color{accent}\sffamily\bfseries\small RESEARCH DRAFT\quad /\quad RATIONAL DYNAMICS}\par
+\vspace{7pt}
+{\fontsize{26}{30}\selectfont Denominators of primitive\\critical Collatz products\par}
+\vspace{7pt}
+{\color{subtle}\large A comparison of several rotations in Plasma AI's L14456\par}
+\vspace{8pt}
+\textbf{Abstract.}
+We propose a stronger denominator bound for the primitive products in \href{\prf/_index.md}{Plasma AI's L14456, part (1)}. Their proof compares two rotations. We use integer relations among several rotations to force a short recurrence for the prefix data. The resulting periodic coloring needs too many Fourier frequencies for the denominator to be small.
+
+\sub{The proposed theorem}
+Put $\lambda=\log_3 2$. A lower Christoffel word of reduced slope $j/m\in[0,1]$ has $\lfloor tj/m\rfloor$ ones in its first $t$ positions. The upper word is the reversal. Take two lower words $a,b$ or two upper words with lengths and weights $(\la,k_a),(\lb,k_b)$ satisfying
+\[
+ |\la k_b-\lb k_a|=1,\qquad k_a/\la,\ k_b/\lb<\lambda.
+\]
+Let $w$ be a primitive concatenation using both blocks, of length $n$ and weight $k=\lfloor n\lambda\rfloor$. Primitive means that the binary word is not a proper power. Index bits from zero and set
+\[
+ N=\sum_{i:w_i=1}2^i3^{\sum_{j>i}w_j},\qquad D=2^n-3^k,\qquad q=D/\gcd(N,D).
+\]
+Then for all sufficiently large $n$, with an absolute implied constant,
+\[
+ \boxed{\displaystyle\log_2 q\gg\sqrt n\,\frac{(\ln n)^{3/2}}{\ln\ln n}.}
+\]
+Here $q$ is the reduced denominator of the positive rational start $N/D$ for branches $x/2$ and $(3x+1)/2$. The same-sign condition of L14456 implies the two slope inequalities because the combined slope is below $\lambda$.
+
+\sub{Size of the gap}
+Plasma proves $\log_2 q\gg\sqrt n\ln n$. Our proposed lower bound gains a factor of $\sqrt{\ln n}/\ln\ln n$. Their primitive examples satisfy $\log_2 q\ll\sqrt n(\ln n)^3/(\ln\ln n)^2$. A gap remains. The result concerns this restricted class of rational cycles. It does not resolve the integer conjecture.
+
+\sub{Where Supercongruence enters}
+The \href{\scbase/QCalculusCyclotomicSupercongruences.md}{cyclotomic method in the Supercongruence project} separates orders of roots of unity before specialization. Here we preserve prefix counts as powers of a formal variable, then count the orders forced by a long period. This is a transfer of method. The argument requires no supercongruence theorem.
+
+{\small\color{subtle}\href{https://github.com/rbajaj5/critical-collatz-products}{Source and exact checks}. AI-assisted draft. No external peer review, formal verification or priority claim.}
+
+\newpage
+\topic{01 \quad PLASMA'S CUTS}{What a small denominator would force}
+Write $J,K$ for the multiplicities of $a,b$, relabeling so that $J\la\ge n/2$.
+Put $\rho=K/J$, $x=\la\lambda-k_a$, $y=\lb\lambda-k_b$. Then
+\[
+ 0<\delta=n\lambda-k=Jx+Ky<1,\qquad
+ n\delta>JK|\la y-\lb x|=JK .
+\]
+In particular $D=(1-3^{-\delta})2^n\ge(2\delta/3)2^n>2^n/(2n)$.
+
+\sub{Two facts from the exchange argument}
+Index the $a$ blocks cyclically. Let $g_i$ count the $b$ blocks between $a_i$ and $a_{i+1}$. Write $b_{i,p}=g_i+\cdots+g_{i+p-1}$, with $b_{i,0}=0$. At the cut starting with $a_i$, form
+\[
+ A_i=\sum_{p=0}^{J-1}
+  2^{p\la+b_{i,p}\lb}\,3^{k-(p+1)k_a-b_{i,p}k_b}.
+\]
+Each exponent records the length before an $a$ block or the weight after it. By \href{\prf/_proof.md\#two-cuts}{Plasma's two-cut calculation}, $G=\gcd(N,D)$ divides every $A_i$ and distinct cuts give distinct values. To recall the argument, for $V=(D,N)$ the concatenation identity gives $V(w_i)=A_i V(a)+B_i V(b)$ at the rotation $w_i$. The exchange determinant is a signed product of powers of two and three. Since $G$ is invariant under rotation and prime to six, it divides both coefficients. Equal $A_i$ would give equal $B_i$ by the first coordinate, hence identical rotations by the parity encoding.
+
+The slope condition on every suffix made of full blocks gives $0<A_i\le J2^n$. Two distinct starts agreeing on full blocks of total length $L$ therefore give
+\[
+ G2^L\le J2^n,\qquad \log_2 q\ge L-O(\ln n). \tag{1}
+\]
+Indeed the common contributions cancel and $G$ is odd.
+\sub{The longest gap}
+For clarity, Plasma's other estimate follows by taking the rarer block $u$, of length $\ell_u$ and multiplicity $R=\min(J,K)$. Some cyclic spacing between its starts has bit length $L\ge n/R$. Cut just after the first $u$ in that spacing. The sum of weights of $u$ at this cut is positive, divisible by $G2^{L-\ell_u}$ and at most $R2^{n-\ell_u}$, since each complete suffix has slope below $\lambda$. This works also for $R=1$. Hence
+\[
+ \log_2 q\ge n/\min(J,K)-O(\ln n).
+\]
+
+\sub{Parameters for a contradiction}
+Let $f=(\ln n)^{3/2}/\ln\ln n$, $T=c\sqrt n f$, and fix $0<c<1$. Suppose $\log_2 q<T/2$. For all sufficiently large $n$ the gap bound and $JK<n$ give
+\[
+ \min(J,K)\ge n/T,\quad \max(J,K)<T,\quad
+ \rho\le T^2/n,\quad \la\ge n/(2T).
+\]
+Take $h=\lceil T/\la\rceil\le1+2TJ/n$ and $B=\lfloor n^{1/10}\rfloor$. Then $h<B$ and $16B<J$. The argument will use $h$ initial blocks of type $a$ to control the next $B$.
+
+\newpage
+\topic{02 \quad MANY CUTS}{A bound on the rank of the prefix data}
+Call $i$ good if $b_{i,t}\le8t\rho$ at all three lengths $t=h,B,16B$. The average of $b_{i,t}$ over $i$ is $t\rho$, so at least $5J/8$ starts are good. On these rows consider the indicator columns
+\[
+ P_{p,j}(i)=\one_{\{b_{i,p}=j\}},\qquad
+ 0\le p<h,\quad 0\le j\le \lfloor8h\rho\rfloor.
+\]
+Their number $M$ satisfies
+\[
+ M\le h+8h^2\rho\ll 1+T^2/n=1+c^2 f^2. \tag{2}
+\]
+Indeed $h^2\rho\le2\rho+8T^2 JK/n^2$. Together with $J<T$, $JK<n$ and $\rho\le T^2/n$ this gives $M\le1+82c^2 f^2$.
+
+\sub{Claim}
+Every column $P_{p,j}$ with $0\le p\le B$ and arbitrary $j\ge0$ lies in the rational span of the initial $M$ columns on the good rows.
+
+Choose a basis of integral vectors for the rational left nullspace with each $\ell^1$ norm at most $(M+1)!$. To do this fix a nonsingular maximal minor of size $m$ and express each remaining row in the span of its rows. Clearing the determinant gives at most $m+1$ entries, each bounded by $m!$ by expansion.
+
+For each such relation $v$, the first $h$ terms cancel in $\sum_i v_i A_i$, since both exponents are fixed by $(p,j)$. Thus $G2^{h\la}$ divides this sum. Its absolute value is at most $(M+1)!\,J2^n$. But $G>2^{n-T/2}/(2n)$ and $h\la\ge T$. Since $\ln((M+1)!)=o(T)$, the sum vanishes exactly.
+
+\sub{Recovering the coefficients}
+On good rows all exponents $E=p\la+j\lb$ through $p=B$ are at most $9B\la$, since $\rho\lb\le\la$. Terms at $p\ge16B$ have $E\ge16B\la$. For $p<16B$ we have $j\le128B\rho$. Two distinct pairs in this range are separated in $E$ by more than $U=2+\lceil\log_2((M+1)!)\rceil$. Otherwise put $\Delta W=\Delta p\,k_a+\Delta j\,k_b$. Then
+\[
+ |\lambda\Delta E-\Delta W|\le16Bx+128B\rho y\le144B/J<n^{-1/3}.
+\]
+If $\Delta E=0$, unimodularity forces identical pairs. Otherwise Matveev's bound [2] gives a lower bound $\gg(2+U)^{-C}$ for the same quantity with $C$ absolute, impossible since $|\Delta W|\le U+1$ and $U$ is polylogarithmic. If $\Delta W=0$, the lower bound is immediate.
+
+Collect equal pairs, starting at the smallest exponent $E\le9B\la$. Divide by $2^E$ and reduce modulo $2^U$. Later terms vanish, including the tail at $p\ge16B$ since $7B\la>U$. The power of three is odd. The remaining coefficient $\sum_i v_iP_{p,j}(i)$ is smaller than $2^U$ in absolute value and hence zero. Repeating proves the claim by orthogonality.
+
+\sub{A four-cut calculation}
+Take $(\la,k_a)=(65,41)$, $(\lb,k_b)=(46,29)$ and $aababaabb$, of length 509 and weight 321. The gaps are $(0,1,1,0,2)$. In $Z=A_0+A_1-A_2-A_3$ the terms at $p=0,1,2$ cancel in pairs. At $p=3$ the two positive gap totals are $2,2$ and the negative ones are $3,2$. This leaves a single odd coefficient at exponent $3\cdot65+2\cdot46=287$. Later exponents are larger. Thus $v_2(Z)=287$. Any nonzero such combination gives $q\ge D2^{v_2(Z)}/|Z|$ since $G$ is odd and divides $Z$.
+
+\newpage
+\topic{03 \quad RIGIDITY}{From a short recurrence to periodic colors}
+Let $C_0=0$ and $C_{i+1}=C_i+g_i$ on the periodic extension of the gap list. For an indeterminate $z$ the matrix
+\[
+ (z^{C_{i+t}})_{i\ {\rm good},\,0\le t\le B}
+\]
+has rank at most $M$ over $\Q(z)$. Divide each row by $z^{C_i}$ and apply the claim to $\sum_j z^j P_{t,j}$. A cyclic interval of $2M+2$ starts contains at least $M+1$ good ones by averaging. Wrapping around multiplies a row by $z^K$, which preserves the rank bound.
+
+Choose a nontrivial dependence among these rows and keep its first and last nonzero coefficients. It gives a recurrence of order $1\le d\le2M+1$ on a segment of $B+d+1$ consecutive monomials starting at a good $i_0$. Normalize by $z^{-C_{i_0}}$ and reindex from zero. Nonzero endpoints extend it to a two-sided sequence $F_t(z)$ over $\Q(z)$.
+
+\sub{Why the extension stays monomial}
+For independent $z,w$ the identities
+\[
+ F_t(z)F_t(w)=F_t(zw),\qquad F_t(z)F_t(1/z)=1
+\]
+hold on the segment. Each difference satisfies a reversible recurrence of order at most $d^2+d$ by tensoring companion matrices and taking direct sums. Since $B>d^2+d$, both identities hold everywhere. Thus $F_t=z^{e_t}$ with $e_t\in\Z$. Indeed a nonzero rational function satisfying the first identity has no root or pole away from zero and infinity, by varying the second argument. The second identity excludes zero, and the first forces the constant multiplier to be one.
+
+Over an algebraic closure of $\Q(z)$, $F_t$ and its reciprocal are exponential polynomials by Jordan form. Let $m$ annihilate the torsion of the finitely generated group of their nonzero characteristic roots. On $t=r+mu$ the bases belong to a free abelian group. The resulting expressions form a Laurent polynomial ring over the polynomial ring in $u$. Evaluation as sequences is faithful by independence of polynomial multiples of distinct exponentials, seen by applying shifts minus the other bases repeatedly. Their product is one, so each is a scalar times a single Laurent monomial. Hence $F_{r+mu}=a_r b_r^u$. Comparing $u=0,1$ shows
+\[
+ e_t=\alpha_r+\beta_r t\quad(t\equiv r\bmod m),\qquad m\alpha_r,m\beta_r\in\Z .
+\]
+
+\sub{The number of frequencies}
+Color $t$ by $(\alpha_r,\beta_r)$, with least period $P$. For each $\beta$ expand the periodic function $\one_{\{\beta_r=\beta\}}z^{\alpha_r}$ in $P$th roots of unity. In $F_t$ distinct pairs $(\beta,\zeta)$ give distinct bases $z^\beta\zeta$, using one fixed $m$th root of $z$. Each base with nonzero coefficient is a root of the recurrence polynomial, by independence of distinct exponentials. At most $d$ occur. Distinct $z^\alpha$ are independent over algebraic numbers, so the union $S$ of Fourier supports of all color indicators has $|S|\le d$.
+
+\newpage
+\topic{04 \quad FOURIER SUPPORT}{The cost of a long period}
+Suppose $P\le B^{1/3}$. In the original segment the first $B$ gaps sum to at most $8B\rho$. If adjacent slopes $\beta_r$ differ, gaps along one progression modulo $P$ form an arithmetic progression with nonzero integer step. Its nonnegative terms sum to $\gg(B/P)^2>8B\rho$ for large $n$, impossible. If all slopes agree, the gaps repeat with period $P$ on the segment. Starts $i_0$ and $i_0+P$ agree on at least $B-P$ full gaps. This contradicts (1) since $(B-P)\la\gg T$ with ratio tending to infinity and $P<J$. Thus $P>B^{1/3}$.
+
+\sub{Counting frequencies of a finite coloring}
+Regard each color as a standard basis vector and take the discrete Fourier transform on $\Z/P\Z$ coordinate by coordinate. The orders in $S$ have least common multiple $P$. Since the indicators are rational, $S$ is invariant under multiplication by units modulo $P$. Write $r=\omega(P)$. If $r<\ln P/(4\ln\ln P)$, some order contains a prime power greater than $(\ln P)^4$, giving at least half this many frequencies by conjugation.
+
+Otherwise select the largest $\lceil r/2\rceil$ distinct primes of $P$. Each has $p-1\ge V=c_0r\ln r$ by the prime number theorem. An order containing $s\ge2$ selected primes contributes at least $V^s\ge sV^2/2$ frequencies. If at least $r/4$ selected primes occur in such orders, then $|S|\gg rV^2$.
+
+Otherwise at least $r/4$ are isolated. In prime-power coordinates, let $y$ collect all coordinates except the isolated ones. At fixed $y$ the indicator vector is a constant plus a sum of functions of individual isolated coordinates. At most one can vary, since four standard basis vectors forming a parallelogram must have equal opposite multisets. Let $\delta_p$ be the fraction of $y$ for which coordinate $p$ varies. Minimality of $P$ gives $\delta_p>0$, and $\sum_p\delta_p\le1$.
+
+For each such prime, choose a nonzero partial frequency there with a nonvanishing scalar coefficient function of $y$. Its support fraction is at most $\delta_p$, so Cauchy--Schwarz and Parseval give at least $1/\delta_p$ frequencies in $y$. Conjugation in the $p$-coordinate multiplies this number by at least $p-1$. These sets are disjoint between isolated primes. Hence $|S|\ge V\sum_p1/\delta_p\ge V(r/4)^2$. In all cases
+\[
+ 2M+1\ge d\ge |S|\gg\frac{(\ln P)^3}{(\ln\ln P)^2}\gg f^2.
+\]
+This contradicts (2) for sufficiently small fixed $c$, proving the proposed bound. \hfill$\square$
+
+\sub{Checks and sources}
+\begingroup\small
+For $a,b$ of slopes $41/65,29/46$ in $aababaabb$, $(n,k)=(509,321)$. The integer bound $\lfloor D2^{v_2(Z)}/|Z|\rfloor$ for $Z=A_0+A_1-A_2-A_3$ has 355 bits. The best pair of block cuts gives 289. The actual denominator has 507. \texttt{check\_example.py} reconstructs the orbit directly. The search in \texttt{check\_primitive.py} considers 1,304 cyclic gap lists in both conventions. Of 11,344 nonzero comparisons using four distinct cuts, 646 improve the best pair for their case. These checks test the mechanism only.
+
+\smallref{1}{Plasma AI, \href{\prf/_proof.md}{L14456, Critical products and cancellation}, revision \texttt{e501190}.}
+\smallref{2}{Y. Bilu, C. A. G\'omez, J. C. G\'omez and F. Luca, \href{https://nyjm.albany.edu/j/2020/26-32v.pdf\#page=4}{Theorem 3.1 (Matveev)}, \emph{New York J. Math.} 26 (2020), 711--734.}
+\endgroup
+\end{document}
