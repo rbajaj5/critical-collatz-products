@@ -16,6 +16,12 @@ The proposed gain is a factor of $\sqrt{\ln n}/\ln\ln n$ in the lower bound. The
 
 **Scope.** The binary word must be primitive, meaning it is not a repetition of a shorter word. It has exactly $\lfloor n\log_3 2\rfloor$ ones. It uses both of two neighboring Christoffel blocks, either both lower or both upper. Their length and weight vectors have determinant $\pm1$, and both slopes are below $\log_3 2$. Page 1 gives the definitions. The argument has no conclusion for arbitrary parity words and leaves the integer Collatz conjecture open.
 
+## Related work by Muralidhara Subbarao
+
+In [Report I, Theorem 1.1](https://github.com/muralisubbarao2/Collatzs-Conjecture-PlasmaAI-results-extended/blob/f898b0768b14ac7eac11c514b0347a1e08967399/Ram-Collatz-Plasma-I-Signed-Cycles.pdf), Muralidhara Subbarao excludes integer cycles for products of Christoffel words with at least two distinct slopes on the same side of the critical slope, all lower or all upper. Theorem 6.1 gives a quantitative denominator estimate for lower words in terms of the longest block length $L$. [Plasma AI’s L15019](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/g0_cycles/L15019_mixed_christoffel_words/_index.md) treats both conventions and strengthens the asymptotic estimate.
+
+The estimates answer different questions. A single very long block can make the $L$-based estimate stronger. For the more restricted family in L14456(1), this draft asks what can be guaranteed uniformly in the full period $n$, even when every block is short compared with $n$.
+
 ## The precise change to Plasma AI’s proof
 
 In [“Two cuts”](https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/g0_cycles/L14456_critical_products_and_cancellation/_proof.md#two-cuts), Plasma AI starts the same word at different block boundaries. The resulting integers $A_i$ all share an odd divisor $G$, the cancellation factor in the return fraction. Comparing two cuts cancels the contributions of a common prefix.
@@ -61,7 +67,7 @@ python3 check_primitive.py
 - [check_example.py](check_example.py) constructs the rational start, follows the parity rule for all 509 steps, checks the least period and recovers the cut values independently of the search code.
 - [check_primitive.py](check_primitive.py) uses the same two slopes. It enumerates primitive cyclic lists of four through eight gaps in $\{0,1,2\}$, keeps critical primitive products and tests both block conventions. It compares disjoint pairs whose prefix multisets agree for $p=0,1,2$.
 
-The search covers 1,304 gap lists in two conventions. Of 11,344 nonzero comparisons with four distinct cuts, 646 improve on the best pair for that case. Counts include both conventions, which give identical statistics. Each case can contribute several comparisons.
+The search covers 1,304 gap lists in two conventions. Of 11,344 nonzero comparisons with four distinct cuts, 646 improve on the best pair for that case. Counts include both conventions, which give identical statistics. In each convention, 323 improvements occur across 228 of the 1,304 lists. Each case can contribute several comparisons.
 
 To rebuild the PDF, run `pdflatex Critical-Products.tex` twice with a TeX installation that includes Latin Modern.
 

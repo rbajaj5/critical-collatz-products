@@ -30,6 +30,7 @@ pdfsubject={A proposed stronger lower bound in Plasma AI L14456}}
 \newcommand{\one}{\mathbf1}
 \newcommand{\smallref}[2]{\par\hangindent=2.05em\noindent\makebox[2.05em][l]{\color{accent}\sffamily[#1]}#2\par}
 \newcommand{\scbase}{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results}
+\newcommand{\subbarao}{https://github.com/muralisubbarao2/Collatzs-Conjecture-PlasmaAI-results-extended/blob/f898b0768b14ac7eac11c514b0347a1e08967399/Ram-Collatz-Plasma-I-Signed-Cycles.pdf}
 \newcommand{\plbase}{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d}
 \newcommand{\la}{\ell_a}
 \newcommand{\lb}{\ell_b}
@@ -63,11 +64,13 @@ Then for all sufficiently large $n$, with an absolute implied constant,
 \]
 Here $q$ is the reduced denominator of the positive rational start $N/D$ for branches $x/2$ and $(3x+1)/2$. The same-sign condition of L14456 implies the two slope inequalities because the combined slope is below $\lambda$.
 
-\sub{Size of the gap}
-Plasma proves $\log_2 q\gg\sqrt n\ln n$. Our proposed lower bound gains a factor of $\sqrt{\ln n}/\ln\ln n$. Their primitive examples satisfy $\log_2 q\ll\sqrt n(\ln n)^3/(\ln\ln n)^2$. A gap remains. The result concerns this restricted class of rational cycles. It does not resolve the integer conjecture.
+\sub{Comparison with previous work}
+Plasma AI proves $\log_2 q\gg\sqrt n\ln n$. We propose a gain of $\sqrt{\ln n}/\ln\ln n$. Their primitive examples have $\log_2 q\ll\sqrt n(\ln n)^3/(\ln\ln n)^2$. A gap remains.
+
+\href{\subbarao}{Muralidhara Subbarao [3]} excludes integer returns for mixed same-side products and bounds $q$ for lower words using the longest block. \href{\plbase/wiki/theory/g0_cycles/L15019_mixed_christoffel_words/_index.md}{Plasma AI's L15019} strengthens that estimate in both conventions. Our bound uses the full period in a narrower family. The integer conjecture remains open.
 
 \sub{Where Supercongruence enters}
-The \href{\scbase/QCalculusCyclotomicSupercongruences.md}{cyclotomic method in the Supercongruence project} separates orders of roots of unity before specialization. Here we preserve prefix counts as powers of a formal variable, then count the orders forced by a long period. This is a transfer of method. The argument requires no supercongruence theorem.
+The \href{\scbase/QCalculusCyclotomicSupercongruences.md}{Supercongruence project's cyclotomic method} separates orders of roots of unity. We retain prefix counts as formal powers and count the orders forced by a long period. The proof uses no supercongruence theorem.
 
 {\small\color{subtle}\href{https://github.com/rbajaj5/critical-collatz-products}{Source and exact checks}. AI-assisted draft. No external peer review, formal verification or priority claim.}
 
@@ -87,7 +90,7 @@ Index the $a$ blocks cyclically. Let $g_i$ count the $b$ blocks between $a_i$ an
  A_i=\sum_{p=0}^{J-1}
   2^{p\la+b_{i,p}\lb}\,3^{k-(p+1)k_a-b_{i,p}k_b}.
 \]
-Each exponent records the length before an $a$ block or the weight after it. By \href{\prf/_proof.md\#two-cuts}{Plasma's two-cut calculation}, $G=\gcd(N,D)$ divides every $A_i$ and distinct cuts give distinct values. To recall the argument, for $V=(D,N)$ the concatenation identity gives $V(w_i)=A_i V(a)+B_i V(b)$ at the rotation $w_i$. The exchange determinant is a signed product of powers of two and three. Since $G$ is invariant under rotation and prime to six, it divides both coefficients. Equal $A_i$ would give equal $B_i$ by the first coordinate, hence identical rotations by the parity encoding.
+Each exponent records the length before an $a$ block or the weight after it. By \href{\prf/_proof.md\#two-cuts}{Plasma's two-cut calculation}, $G=\gcd(N,D)$ divides every $A_i$ and distinct cuts give distinct values. To recall the argument, for $V=(D,N)$ the concatenation identity gives $V(r_i)=A_i V(a)+B_i V(b)$ at the rotation $r_i$. The exchange determinant is a signed product of powers of two and three. Since $G$ is invariant under rotation and prime to six, it divides both coefficients. Equal $A_i$ would give equal $B_i$ by the first coordinate, hence identical rotations by the parity encoding.
 
 The slope condition on every suffix made of full blocks gives $0<A_i\le J2^n$. Two distinct starts agreeing on full blocks of total length $L$ therefore give
 \[
@@ -95,7 +98,7 @@ The slope condition on every suffix made of full blocks gives $0<A_i\le J2^n$. T
 \]
 Indeed the common contributions cancel and $G$ is odd.
 \sub{The longest gap}
-For clarity, Plasma's other estimate follows by taking the rarer block $u$, of length $\ell_u$ and multiplicity $R=\min(J,K)$. Some cyclic spacing between its starts has bit length $L\ge n/R$. Cut just after the first $u$ in that spacing. The sum of weights of $u$ at this cut is positive, divisible by $G2^{L-\ell_u}$ and at most $R2^{n-\ell_u}$, since each complete suffix has slope below $\lambda$. This works also for $R=1$. Hence
+For clarity, Plasma's other estimate follows by taking the rarer block $u$, of length $\ell_u$ and multiplicity $R=\min(J,K)$. Some cyclic spacing between its starts has bit length $L\ge n/R$. Cut just after the first $u$ in that spacing. The coefficient of $V(u)$ at this cut is positive, divisible by $G2^{L-\ell_u}$ and at most $R2^{n-\ell_u}$, since each complete suffix has slope below $\lambda$. This works also for $R=1$. Hence
 \[
  \log_2 q\ge n/\min(J,K)-O(\ln n).
 \]
@@ -135,7 +138,7 @@ On good rows all exponents $E=p\la+j\lb$ through $p=B$ are at most $9B\la$, sinc
 \]
 If $\Delta E=0$, unimodularity forces identical pairs. Otherwise Matveev's bound [2] gives a lower bound $\gg(2+U)^{-C}$ for the same quantity with $C$ absolute, impossible since $|\Delta W|\le U+1$ and $U$ is polylogarithmic. If $\Delta W=0$, the lower bound is immediate.
 
-Collect equal pairs, starting at the smallest exponent $E\le9B\la$. Divide by $2^E$ and reduce modulo $2^U$. Later terms vanish, including the tail at $p\ge16B$ since $7B\la>U$. The power of three is odd. The remaining coefficient $\sum_i v_iP_{p,j}(i)$ is smaller than $2^U$ in absolute value and hence zero. Repeating proves the claim by orthogonality.
+Group equal pairs. Process every $E\le9B\la$ in increasing order, including terms with $p>B$. Divide by $2^E$ and reduce modulo $2^U$. Later terms vanish, including the tail at $p\ge16B$ since $7B\la>U$. The power of three is odd. The remaining coefficient $\sum_i v_iP_{p,j}(i)$ is smaller than $2^U$ in absolute value and hence zero. Repeating proves the claim by orthogonality.
 
 \sub{A four-cut calculation}
 Take $(\la,k_a)=(65,41)$, $(\lb,k_b)=(46,29)$ and $aababaabb$, of length 509 and weight 321. The gaps are $(0,1,1,0,2)$. In $Z=A_0+A_1-A_2-A_3$ the terms at $p=0,1,2$ cancel in pairs. At $p=3$ the two positive gap totals are $2,2$ and the negative ones are $3,2$. This leaves a single odd coefficient at exponent $3\cdot65+2\cdot46=287$. Later exponents are larger. Thus $v_2(Z)=287$. Any nonzero such combination gives $q\ge D2^{v_2(Z)}/|Z|$ since $G$ is odd and divides $Z$.
@@ -148,7 +151,7 @@ Let $C_0=0$ and $C_{i+1}=C_i+g_i$ on the periodic extension of the gap list. For
 \]
 has rank at most $M$ over $\Q(z)$. Divide each row by $z^{C_i}$ and apply the claim to $\sum_j z^j P_{t,j}$. A cyclic interval of $2M+2$ starts contains at least $M+1$ good ones by averaging. Wrapping around multiplies a row by $z^K$, which preserves the rank bound.
 
-Choose a nontrivial dependence among these rows and keep its first and last nonzero coefficients. It gives a recurrence of order $1\le d\le2M+1$ on a segment of $B+d+1$ consecutive monomials starting at a good $i_0$. Normalize by $z^{-C_{i_0}}$ and reindex from zero. Nonzero endpoints extend it to a two-sided sequence $F_t(z)$ over $\Q(z)$.
+Choose a nontrivial dependence among these rows and trim only leading and trailing zeros. It gives a recurrence of order $1\le d\le2M+1$ on a segment of $B+d+1$ consecutive monomials starting at a good $i_0$. Normalize by $z^{-C_{i_0}}$ and reindex from zero. Nonzero endpoints extend it to a two-sided sequence $F_t(z)$ over $\Q(z)$.
 
 \sub{Why the extension stays monomial}
 For independent $z,w$ the identities
@@ -174,7 +177,7 @@ Regard each color as a standard basis vector and take the discrete Fourier trans
 
 Otherwise select the largest $\lceil r/2\rceil$ distinct primes of $P$. Each has $p-1\ge V=c_0r\ln r$ by the prime number theorem. An order containing $s\ge2$ selected primes contributes at least $V^s\ge sV^2/2$ frequencies. If at least $r/4$ selected primes occur in such orders, then $|S|\gg rV^2$.
 
-Otherwise at least $r/4$ are isolated. In prime-power coordinates, let $y$ collect all coordinates except the isolated ones. At fixed $y$ the indicator vector is a constant plus a sum of functions of individual isolated coordinates. At most one can vary, since four standard basis vectors forming a parallelogram must have equal opposite multisets. Let $\delta_p$ be the fraction of $y$ for which coordinate $p$ varies. Minimality of $P$ gives $\delta_p>0$, and $\sum_p\delta_p\le1$.
+Otherwise at least $r/4$ selected primes are isolated, meaning no supported order contains one alongside another selected prime. In prime-power coordinates let $y$ collect the nonisolated coordinates. At fixed $y$ the indicator vector is a constant plus a sum of functions of individual isolated coordinates. At most one can vary, since four standard basis vectors forming a parallelogram must have equal opposite multisets. Let $\delta_p$ be the fraction of $y$ for which coordinate $p$ varies. Minimality of $P$ gives $\delta_p>0$, and $\sum_p\delta_p\le1$.
 
 For each such prime, choose a nonzero partial frequency there with a nonvanishing scalar coefficient function of $y$. Its support fraction is at most $\delta_p$, so Cauchy--Schwarz and Parseval give at least $1/\delta_p$ frequencies in $y$. Conjugation in the $p$-coordinate multiplies this number by at least $p-1$. These sets are disjoint between isolated primes. Hence $|S|\ge V\sum_p1/\delta_p\ge V(r/4)^2$. In all cases
 \[
@@ -188,5 +191,6 @@ For $a,b$ of slopes $41/65,29/46$ in $aababaabb$, $(n,k)=(509,321)$. The integer
 
 \smallref{1}{Plasma AI, \href{\prf/_proof.md}{L14456, Critical products and cancellation}, revision \texttt{e501190}.}
 \smallref{2}{Y. Bilu, C. A. G\'omez, J. C. G\'omez and F. Luca, \href{https://nyjm.albany.edu/j/2020/26-32v.pdf\#page=4}{Theorem 3.1 (Matveev)}, \emph{New York J. Math.} 26 (2020), 711--734.}
+\smallref{3}{M. Subbarao, \href{\subbarao}{Can a Collatz cycle be tiled by distinct same-side Christoffel words?} Report I, Theorems 1.1 and 6.1, 24 December 2026.}
 \endgroup
 \end{document}

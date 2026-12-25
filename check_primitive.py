@@ -4,7 +4,10 @@ from math import gcd
 
 
 def primitive(word):
-    return word not in (word + word)[1:-1]
+    """A nonempty string or tuple is primitive iff it has no shorter period dividing its length."""
+    n = len(word)
+    return all(word != word[:d] * (n // d)
+               for d in range(1, n // 2 + 1) if n % d == 0)
 
 
 def block(length, weight, upper):
@@ -93,6 +96,8 @@ def check(gaps, upper):
 
 
 def main():
+    assert not primitive((0, 1, 0, 1)) and not primitive("0101")
+    assert primitive((0, 1, 0)) and primitive("010")
     lists = cases = comparisons = wins = 0
     for m in range(4, 9):
         for gaps in product(range(3), repeat=m):
